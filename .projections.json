@@ -1,0 +1,17 @@
+{
+  "./.projections.json": {
+    "type": "dit"
+  },
+  "README.md": {
+    "type": "doc"
+  },
+  "Makefile": {
+    "type": "mk"
+  },
+  "*.haml": {
+    "type": "haml"
+  },
+  "src/main/resources/archetype-resources/src/main/java/App.java": {
+    "type": "app"
+  }
+}
