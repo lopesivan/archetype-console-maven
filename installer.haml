@@ -6,12 +6,9 @@
   Description:
   Purpose of the document follows.
 
-%project{
-  %s(xmlns)              => "http://maven.apache.org/POM/4.0.0",
-  %s(xmlns:xsi)          => "http://www.w3.org/2001/XMLSchema-instance",
-  %s(xsi:schemaLocation) => "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
-  }
+- attrs = { 'xmlns' => "http://maven.apache.org/POM/4.0.0", 'xmlns:xsi' => "http://www.w3.org/2001/XMLSchema-instance", 'xsi:schemaLocation' => "http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd" }
 
+%project{attrs}
   %modelVersion 4.0.0
   %groupId project._42algoritmos
   %artifactId console-app-archetype
@@ -42,4 +39,3 @@
           %version ${maven.archetype.plugin.version}
 
   %url http://maven.apache.org
-
