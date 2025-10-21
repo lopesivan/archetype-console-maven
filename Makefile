@@ -1,6 +1,10 @@
-VERSION    = 1.0.4
-GROUPID    = project/_42algoritmos
-ARTIFACTID = console-app-archetype
+VERSION      = 1.0.4
+GROUPID      = project/_42algoritmos
+ARTIFACTID   = console-app-archetype
+
+HAML_VERSION = 4.0.7
+HAML_OPT     = -f xhtml --double-quote-attributes
+HAML         = haml _$(HAML_VERSION)_ $(HAML_OPT)
 
 XML=\
 	pom.xml \
@@ -11,18 +15,18 @@ XML=\
 all: $(XML)
 
 pom.xml: installer.haml
-	haml -f xhtml --double-quote-attributes $^ | xmllint --format - > $@
+	$(HAML) $^ | xmllint --format - > $@
 
 src/main/resources/META-INF/maven/archetype-metadata.xml: config.haml
 	mkdir -p src/main/resources/META-INF/maven
-	haml -f xhtml --double-quote-attributes $^ | xmllint --format - > $@
+	$(HAML) $^ | xmllint --format - > $@
 
 src/main/resources/archetype-resources/pom.xml: app.haml
-	haml -f xhtml --double-quote-attributes $^ | xmllint --format - > $@
+	$(HAML) $^ | xmllint --format - > $@
 
 src/main/resources/archetype-resources/src/main/resources/log4j2.xml: log4j2.haml
 	mkdir -p src/main/resources/archetype-resources/src/main/resources
-	haml -f xhtml --double-quote-attributes $^ | xmllint --format - > $@
+	$(HAML) $^ | xmllint --format - > $@
 
 install:$(XML)
 	mvn install
